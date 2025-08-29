@@ -133,10 +133,17 @@ router.post('/', [
 // @route   GET /api/bookings/user/:userId
 // @access  Private (User can only see their own, Admin can see all)
 router.get('/user/:userId', [
-  protect,
-  checkOwnership('User')
+  protect
 ], async (req, res) => {
   try {
+    // Check if user is accessing their own bookings or is admin
+    if (req.user.role !== 'admin' && req.params.userId !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'Not authorized to access this resource'
+      });
+    }
+
     const { page = 1, limit = 10, status } = req.query;
     
     // Build filter
