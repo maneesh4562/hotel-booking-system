@@ -36,8 +36,30 @@ Hotel_Booking/
 
 ### Prerequisites
 - Node.js 18+ 
-- MongoDB database
+- MongoDB database (local or MongoDB Atlas)
 - Git
+
+### Local Development
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd hotel-booking-system
+   ```
+
+2. **Start the application**
+   ```bash
+   chmod +x start.sh
+   ./start.sh
+   ```
+
+### Production Deployment
+For production deployment, see the complete guide in [docs/DEPLOYMENT_COMPLETE.md](docs/DEPLOYMENT_COMPLETE.md)
+
+**Quick Deployment Steps:**
+1. **GitHub**: Push code to repository
+2. **Vercel**: Deploy frontend (free tier)
+3. **Render**: Deploy backend (free tier)
+4. **MongoDB Atlas**: Set up cloud database (free tier)
 
 ### Backend Setup
 ```bash
@@ -81,6 +103,25 @@ JWT_SECRET=your_jwt_secret_key
 PORT=5000
 NODE_ENV=development
 ```
+
+## 🚀 Deployment
+
+### Quick Deploy
+This project is designed for easy deployment to popular platforms:
+
+- **Frontend**: Deploy to Vercel with one click
+- **Backend**: Deploy to Render with automatic deployments
+- **Database**: Use MongoDB Atlas for cloud database
+
+### Deployment Guides
+- [Complete Deployment Guide](docs/DEPLOYMENT_COMPLETE.md)
+- [MongoDB Atlas Setup](docs/MONGODB_ATLAS_SETUP.md)
+- [Local Development Setup](docs/SETUP.md)
+
+### Live Demo
+Once deployed, your app will be available at:
+- Frontend: `https://your-project.vercel.app`
+- Backend: `https://your-service.onrender.com`
 
 ## Contributing
 
